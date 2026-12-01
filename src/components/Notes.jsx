@@ -14,10 +14,17 @@ function Notes() {
 
   const [form, setForm] = useState({ title: '', body: '' })
   const [search, setSearch] = useState('')
-  
+
   useEffect(() => {
   localStorage.setItem('notes', JSON.stringify(notes))
   }, [notes])
+
+  useEffect(() => {
+  const id = setTimeout(() => {
+    localStorage.setItem('draft', JSON.stringify(form))
+  }, 1000)
+  return () => clearTimeout(id)
+}, [form])
 
   function handleChange(event) {
   const { name, value } = event.target
