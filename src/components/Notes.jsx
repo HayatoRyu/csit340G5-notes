@@ -1,5 +1,5 @@
 import NoteCard from './NoteCard.jsx'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 function Notes() {
   const [notes, setNotes] = useState([
@@ -7,6 +7,10 @@ function Notes() {
   { id: 2, title: 'Prepare for the quiz', body: 'Practice writing one handler for many inputs.' },
   ])
   const [form, setForm] = useState({ title: '', body: '' })
+  const [search, setSearch] = useState('')
+  useEffect(() => {
+  localStorage.setItem('notes', JSON.stringify(notes))
+  }, [notes])
 
   function handleChange(event) {
   const { name, value } = event.target
@@ -23,7 +27,7 @@ function Notes() {
   function deleteNote(id) {
   setNotes(notes.filter(note => note.id !== id))
   }
-  const [search, setSearch] = useState('')
+
   const visibleNotes = notes.filter(note =>
   note.title.toLowerCase().includes(search.toLowerCase())
   )
@@ -72,8 +76,7 @@ function Notes() {
         
          <ul className="grid grid-cols-3 items-start gap-5">
           {visibleNotes.map(note => (
-          <li key={note.id} className="..."
-              key={note.id}
+          <li key={note.id}
               className="relative min-h-32 bg-white px-6 py-5 shadow-[0_2px_4px_0_rgba(0,0,0,0.2),0_25px_50px_0_rgba(0,0,0,0.1)]"
             >
           <NoteCard title={note.title} body={note.body} />
